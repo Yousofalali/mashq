@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشق · mashq</title>
+<meta name="description" content="Arabic lines that fill their measure with the long stroke, where a scribe would put it.">
+<style>
+@font-face{font-family:Naskh;src:url(fonts/naskh-arabic.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Naskh;font-weight:700;src:url(fonts/naskh-arabic-bold.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Kufi;src:url(fonts/kufi-arabic.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/kufi-arabic-bold.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-bold.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Plex;src:url(fonts/plex-arabic.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/plex-arabic-bold.woff2);unicode-range:U+0600-06ff,U+200c-200d}
+@font-face{font-family:Plex;src:url(fonts/plex-latin.woff2);unicode-range:U+0000-05ff,U+2000-206f}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/plex-latin-bold.woff2);unicode-range:U+0000-05ff,U+2000-206f}
+:root{--paper:#efe9db;--ink:#14110d;--soft:#6d6557;--ember:#d9560a;--line:#14110d26;--face:Naskh;--pad:clamp(20px,5vw,84px);color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:17px/1.75 Plex,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 var(--pad) 72px;overflow-x:hidden}
+.en{direction:ltr;text-align:left;color:var(--soft)}
+h2{font-size:clamp(30px,5vw,58px);line-height:1.3;margin:0 0 .35em;font-weight:700}
+h2 .en{display:block;font-size:.42em;font-weight:400;line-height:1.5;text-align:right;direction:ltr;unicode-bidi:isolate}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+section{padding:clamp(56px,9vw,120px) 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
+.bar a{text-decoration:none}
+
+/* the word and the hand that pulls it */
+#hero{padding:0;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center}
+#room{position:relative;width:100%}
+#word{font-family:var(--face),Naskh;font-weight:700;margin:0;line-height:1.55}
+#word .kashida{transition:color 1.4s ease-out}
+.pull #word .kashida{color:var(--ember);transition:none}
+#hand{position:absolute;inset-inline-end:-15px;top:0;bottom:0;width:30px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:none}
+#hand::before{content:"";position:absolute;left:14px;top:12%;bottom:12%;width:2px;background:var(--line)}
+#hand::after{content:"";position:absolute;left:5px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle,#fff1d6 0 18%,#ff8a1e 42%,#ff8a1e00 72%);box-shadow:0 0 0 5px #ff8a1e22}
+#hand:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:12px}
+.said{display:grid;gap:4px 48px;grid-template-columns:1fr 1fr;margin-top:3vh}
+.said p{margin:0}
+
+/* the same words twice */
+.tools{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 26px;padding:0;border:0;align-items:center}
+.tools label,.tools button{font:inherit;color:var(--soft);cursor:pointer;background:none;border:0;padding:6px 0;border-bottom:2px solid transparent}
+.tools label:has(:checked),.tools button[aria-pressed=true]{color:var(--ink);border-color:var(--ember)}
+.tools input{position:absolute;opacity:0;pointer-events:none}
+.tools label:has(:focus-visible),.tools button:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),312px));gap:44px clamp(32px,7vw,110px)}
+.pair h3{font-size:16px;margin:0 0 14px;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+.pair h3{align-items:flex-end;line-height:1.5}.pair h3 i{display:block;font-style:normal;font-weight:400;color:var(--soft);direction:ltr;text-align:right}.pair h3 b{font-weight:400;color:var(--soft);white-space:nowrap}
+.text{font-family:var(--face),Naskh;font-size:clamp(20px,1.75vw,25px);line-height:2.05;max-width:none;margin:0;position:relative}
+.plain{text-align:justify}
+.strokes .kashida{color:var(--ember)}
+.hole{position:absolute;background:#ff8a1e66;pointer-events:none;border-radius:1px}
+.pair .hole{display:none}.holes .hole{display:block}
+.drop{outline:2px dashed var(--ember);outline-offset:14px}
+
+/* one word under the glass */
+#ask{font:700 clamp(18px,2vw,22px)/1.6 Plex;width:min(100%,420px);background:none;border:0;border-bottom:2px solid var(--ink);color:inherit;padding:6px 0;border-radius:0}
+#ask:focus{outline:0;border-color:var(--ember)}
+#glass{position:relative;font-family:var(--face),Naskh;font-size:clamp(84px,17vw,250px);line-height:1.6;margin:.1em 0 0;width:max-content;max-width:100%;white-space:nowrap}
+#glass span{position:relative}
+.tick{position:absolute;bottom:.12em;width:2px;margin-inline-start:-1px;background:var(--line)}
+.tick.best{background:var(--ember);width:4px}
+.tick::after{content:attr(data-n);position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font:14px/1 Plex;color:var(--soft)}
+.tick.best::after{color:var(--ember);font-weight:700}
+#why{display:grid;gap:2px;margin:46px 0 0;padding:0;list-style:none}
+#why li{display:grid;grid-template-columns:2.2em 1fr 1fr;gap:0 18px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0}
+#why li:first-child{color:var(--ember);font-weight:700}
+#why .en{color:inherit;font-weight:400}
+
+pre{direction:ltr;text-align:left;font:15px/1.8 ui-monospace,Menlo,Consolas,monospace;background:#e5decd;padding:20px 24px;overflow:auto;margin:0 0 20px;max-width:760px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px clamp(32px,6vw,96px)}
+footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between}
+@media(max-width:640px){.said{grid-template-columns:1fr}#why li{grid-template-columns:2.2em 1fr}#why .en{grid-column:2;text-align:right}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="bar"><b>mashq</b><a href="https://steadywrk.app" dir="ltr">STEADYWRK</a></div>
+
+<main>
+<section id="hero">
+  <div id="room"><h1 id="word">مشق</h1><button id="hand" type="button" role="slider" aria-label="عرض السطر · width of the line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></button></div>
+  <div class="said">
+    <p>مَشَقَ الخطَّ: مدَّ حروفه. هيك بيقول لسان العرب، وهيك بيعمل هالملف الصغير. اسحب الضوّ.</p>
+    <p class="en" lang="en"><i>Mashq</i>, the old dictionaries say, is to stretch the letters when you write. This small file does it on the web. Pull the light.</p>
+  </div>
+</section>
+
+<section>
+  <h2>نفس الكلام، مرتين.<span class="en" lang="en" dir="ltr">The same words, twice.</span></h2>
+  <fieldset class="tools" id="faces">
+    <label><input type="radio" name="f" value="Naskh" checked>Noto Naskh</label>
+    <label><input type="radio" name="f" value="Amiri">Amiri</label>
+    <label><input type="radio" name="f" value="Kufi">Reem Kufi</label>
+    <label><input type="radio" name="f" value="Plex">Plex Sans</label>
+    <label id="mine"><input type="file" id="file" accept=".otf,.ttf,.woff,.woff2">خطّك إنت · your own font</label>
+  </fieldset>
+  <div class="tools">
+    <button type="button" id="holes" aria-pressed="false">وين الفراغ؟ · the gaps</button>
+    <button type="button" id="strokes" aria-pressed="false">وين المدّات؟ · the strokes</button>
+  </div>
+  <div class="pair" id="pair">
+    <div><h3><span>المتصفّح لحاله<i lang="en">the browser alone</i></span><b dir="ltr" id="g1"></b></h3><p class="text plain" id="a"></p></div>
+    <div><h3><span>مع مشق<i lang="en">with mashq</i></span><b dir="ltr" id="g2"></b></h3><p class="text" id="b"></p></div>
+    <div><h3><span>مدّة وحدة بالسطر<i lang="en">one stroke to a line</i></span><b dir="ltr" id="g3"></b></h3><p class="text" id="c"></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>وين بتنمدّ الكلمة؟<span class="en" lang="en" dir="ltr">Where may a word be stretched?</span></h2>
+  <input id="ask" value="العقبة" maxlength="18" aria-label="كلمة · a word" autocomplete="off" spellcheck="false" enterkeyhint="done">
+  <p id="glass" aria-hidden="true"></p>
+  <ol id="why"></ol>
+</section>
+
+<section>
+  <h2>أقل من خمس كيلوبايت، وبدون أي إشي ثاني.<span class="en" lang="en" dir="ltr">Under five kilobytes, and nothing else.</span></h2>
+  <pre id="code">&lt;script src="mashq.auto.js" defer&gt;&lt;/script&gt;
+
+&lt;h1 data-kashida="fit"&gt;ضوّك مبيّن&lt;br&gt;من هون&lt;/h1&gt;
+&lt;p data-kashida&gt;…&lt;/p&gt;</pre>
+  <pre>import { fit, justify, joint, fill } from 'mashq'
+
+justify('article p')
+justify('.poem', { share: 1, longest: 9, most: 1 })
+fit('h1', { lines: 2 })
+joint('العقبة')            // 5
+fill('ضوّك مبيّن', 16)      // for a canvas, a terminal, a label printer</pre>
+  <div class="two">
+    <p>النسخ بيطلع نظيف، وقارئ الشاشة بيقرا الكلمات كاملة، والاسم اللي ما بينمدّ ما بينمدّ. اللي ما بيعمله: ما بيغيّر أشكال الحروف، وما بيختار وين ينكسر السطر، والبحث جوّا الصفحة ما بيلاقي كلمة ممدودة بعنوان.</p>
+    <p class="en" lang="en">Copies stay clean, screen readers get whole words, and the name that is never stretched is never stretched. What it does not do: it does not change the shapes of letters, it does not choose where a line breaks, and find-in-page misses a stretched word in a headline.</p>
+  </div>
+</section>
+</main>
+<footer><span>MIT · خطوط: Noto Naskh Arabic, Amiri, Reem Kufi, IBM Plex Sans Arabic (SIL OFL)</span><span dir="ltr">STEADYWRK, Aqaba</span></footer>
+
+<script type="module">
+import { fit, joints, justify } from '../src/mashq.js';
+
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TEXT = 'الخطّاط ما كان يترك السطر ناقص. إذا ضلّ فراغ مدّ حرف، مش كل الحروف: حرف واحد بمكانه، بعد السين أو قبل التاء المربوطة، وبعيد عن المدّة اللي فوقه. هيك الصفحة بتضلّ هادية، والعين بتمشي عليها وما بتوقع بحفرة بيضا. إجت الشاشة ونسيت هالشي، وصارت توزّع الفراغ بين الكلمات كأنه ما في غيره. الحرف العربي من أوله موصول، والوصلة بتطول وبتقصر بدون ما تنقطع، وهاي هي الحيلة كلّها.';
+for (const i of ['#a', '#b', '#c']) $(i).textContent = TEXT;
+await Promise.all(['Naskh', 'Plex'].map((f) => document.fonts.load(`20px ${f}`, 'مشق')).concat(document.fonts.load('700 90px Naskh', 'مشق')));
+
+// ---- the word
+const room = $('#room'), hand = $('#hand'), tall = () => Math.min(innerWidth * .3, innerHeight * .42);
+let hero = fit('#word', { max: tall(), full: true }), wide = 1;
+const least = () => Math.min(.92, (tall() * 2.05) / room.parentElement.clientWidth);
+const pull = (v) => { wide = Math.max(least(), Math.min(1, v)); room.style.width = `${wide * 100}%`; hand.setAttribute('aria-valuenow', Math.round(((wide - least()) / (1 - least())) * 100)); };
+hand.addEventListener('pointerdown', (e) => { hand.setPointerCapture(e.pointerId); room.classList.add('pull'); });
+hand.addEventListener('pointermove', (e) => { if (!room.classList.contains('pull')) return; const b = room.parentElement.getBoundingClientRect(); pull((b.right - e.clientX) / b.width); });
+for (const n of ['pointerup', 'pointercancel']) hand.addEventListener(n, () => room.classList.remove('pull'));
+hand.addEventListener('keydown', (e) => { const d = { ArrowLeft: .04, ArrowRight: -.04, Home: -1, End: 1 }[e.key]; if (d) { e.preventDefault(); pull(wide + d); } });
+addEventListener('resize', () => { hero.undo(); hero = fit('#word', { max: tall(), full: true }); });
+if (!calm) { room.classList.add('pull'); const t0 = performance.now(), from = least(); (function go(t) { const k = Math.min(1, (t - t0) / 1700), e = 1 - (1 - k) ** 4; pull(from + (1 - from) * e); if (k < 1) requestAnimationFrame(go); else room.classList.remove('pull'); })(t0); }
+
+// ---- the paragraph, and what is empty in it
+const set = justify('#b'), long = justify('#c', { share: 1, longest: 9, most: 1 });
+function gaps(el) {
+  for (const h of el.querySelectorAll('.hole')) h.remove();
+  const drawn = el.querySelector('[aria-hidden]:not(.kashida)') ?? el, walk = document.createTreeWalker(drawn, 4), r = document.createRange(), box = el.getBoundingClientRect(); let most = 0; const holes = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) for (let i = n.data.indexOf(' '); i >= 0; i = n.data.indexOf(' ', i + 1)) { r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getClientRects()[0]; if (!b || b.width < 1) continue; most = Math.max(most, b.width); holes.push(b); }
+  for (const b of holes) { const h = document.createElement('i'); h.className = 'hole'; h.style.cssText = `left:${b.left - box.left}px;top:${b.top - box.top + b.height * .3}px;width:${b.width}px;height:${b.height * .4}px`; el.append(h); }
+  return most;
+}
+const tell = () => { for (const [g, i] of [['#g1', '#a'], ['#g2', '#b'], ['#g3', '#c']]) $(g).textContent = `widest gap ${gaps($(i)).toFixed(0)} px`; };
+let due = 0; const later = () => { clearTimeout(due); due = setTimeout(tell, 160); }; later(); new ResizeObserver(later).observe($('#pair'));
+for (const [b, c] of [['#holes', 'holes'], ['#strokes', 'strokes']]) $(b).addEventListener('click', (e) => e.currentTarget.setAttribute('aria-pressed', $('#pair').classList.toggle(c)));
+
+// ---- another face, or the visitor's own
+const wear = async (f) => { await Promise.all([document.fonts.load(`20px ${f}`, 'مشق'), document.fonts.load(`700 20px ${f}`, 'مشق')]); document.documentElement.style.setProperty('--face', f); set.update(); long.update(); hero.update(); look(); later(); };
+for (const r of document.querySelectorAll('[name=f]')) r.addEventListener('change', () => wear(r.value));
+let n = 0; const own = async (file) => { if (!file) return; const name = `Own${++n}`; try { const f = await new FontFace(name, await file.arrayBuffer()).load(); document.fonts.add(f); for (const r of document.querySelectorAll('[name=f]')) r.checked = false; $('#mine').lastChild.textContent = file.name.replace(/\.[^.]+$/, ''); $('#mine').style.cssText = 'color:var(--ink);border-color:var(--ember)'; wear(name); } catch { $('#mine').lastChild.textContent = 'هاد مش خط · not a font'; } };
+$('#file').addEventListener('change', (e) => own(e.target.files[0]));
+addEventListener('dragover', (e) => { e.preventDefault(); $('#pair').classList.add('drop'); }); addEventListener('dragleave', () => $('#pair').classList.remove('drop')); addEventListener('drop', (e) => { e.preventDefault(); $('#pair').classList.remove('drop'); own(e.dataTransfer.files[0]); });
+
+// ---- one word under the glass
+const WHY = { seen: ['بعد السين والصاد وأخواتهم', 'after seen, sad and their sisters'], heh: ['قبل تاء مربوطة أو هاء أو دال بالآخر', 'before a final teh marbuta, heh or dal'], tall: ['قبل ألف أو طاء أو كاف أو لام بالآخر', 'before a final alef, tah, kaf or lam'], bowl: ['قبل راء أو واو', 'before reh or waw'], end: ['قبل آخر حرف', 'before the last letter'], article: ['بعد لام التعريف: بس إذا ما في غيرها', 'after the lam of the article: only if nothing else is left'], any: ['وصلة عادية', 'an ordinary join'] };
+function look() {
+  const w = $('#ask').value.trim() || 'العقبة', all = joints(w), g = $('#glass'), s = document.createElement('span'); s.textContent = w; g.replaceChildren(s); const t = s.firstChild, r = document.createRange(), box = s.getBoundingClientRect(), em = parseFloat(getComputedStyle(g).fontSize);
+  all.forEach((j, i) => { r.setStart(t, 0); r.setEnd(t, j.at); const b = r.getBoundingClientRect(), k = document.createElement('i'); k.className = i ? 'tick' : 'tick best'; k.dataset.n = i + 1; k.style.cssText = `left:${b.left - box.left}px;height:${Math.max(.08, (j.rank / 10) * .9) * em}px`; s.append(k); });
+  $('#why').replaceChildren(...(all.length ? all.map((j, i) => { const l = document.createElement('li'); l.innerHTML = `<span>${i + 1}</span><span></span><span class="en" lang="en"></span>`; l.children[1].textContent = `${w.slice(0, j.at)}ــــ${w.slice(j.at)}: ${WHY[j.rule][0]}`; l.children[2].textContent = WHY[j.rule][1]; return l; }) : [Object.assign(document.createElement('li'), { textContent: /ا?لله/.test(w) ? 'هالاسم ما بينمدّ.' : 'ولا وين: حروفها ما بتوصل ببعض.' })]));
+}
+$('#ask').addEventListener('input', look); look(); document.fonts.ready.then(look); addEventListener('resize', look);
+document.documentElement.dataset.ready = '1';
+</script>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>mashq</title>
+<style>
+@font-face{font-family:T;src:url(/examples/fonts/naskh-arabic.woff2)}
+body{margin:20px;width:420px;font:24px/1.9 T;background:#fff;color:#000}p{margin:0 0 24px}h1{margin:0 0 20px;line-height:1.5}
+</style>
+<h1 id="h">ضوّك مبيّن<br>من هون</h1>
+<h2 id="h2">الخطّاط بيعبّي السطر للآخر</h2>
+<p id="p">من العقبة بنضوّي محلّ وبلد واسمك. الخطّاط بيعبّي السطر للآخر بدون ما يقصّ كلمة ولا يترك فراغ، وهيك كانت الكتب تنكتب قبل ما تيجي الآلة وتقرّر إنه الفراغ أرخص من الحرف.</p>
+<p id="q">فقرة فيها <a href="#x">رابط طويل شوي</a> بالنص، <b>وكلام غامق</b> كمان، ولازم تنضبط على العرض الكامل بدون ما ينكسر الرابط أو ينسى القارئ وين كان واقف.</p>
+<p id="s">الخطّاط ما كان يترك السطر ناقص. إذا ضلّ فراغ مدّ حرف، مش كل الحروف: حرف واحد بمكانه، بعد السين أو قبل التاء المربوطة، وبعيد عن المدّة اللي فوقه. هيك الصفحة بتضلّ هادية، والعين بتمشي عليها وما بتوقع بحفرة بيضا.</p>
+<p id="r" dir="ltr" lang="en">A line of English with <span dir="rtl" lang="ar">كلمتين بالعربي</span> inside stays as it is, more or less, whatever its width happens to be on this page.</p>
+<script type="module">
+import * as mashq from '/src/mashq.js';
+await document.fonts.load('24px T', 'ضوّ');
+globalThis.before = document.body.innerHTML;
+globalThis.set = [mashq.fit('#h'), mashq.fit('#h2', { lines: 2 }), mashq.justify('#p, #q'), mashq.justify('#s', { share: 1, longest: 9, most: 1 })];
+document.title = 'ready';
+</script>
+</html>

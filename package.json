@@ -1,0 +1,29 @@
+{
+  "name": "mashq",
+  "version": "1.0.0",
+  "description": "Arabic lines that fill their measure with the long stroke, the kashida, where a scribe would put it. Headlines and paragraphs, any web font, clean copies.",
+  "keywords": ["arabic", "kashida", "tatweel", "typography", "justification", "rtl", "calligraphy", "الخط العربي", "كشيدة"],
+  "homepage": "https://steadywrk.app",
+  "license": "MIT",
+  "author": "STEADYWRK (https://steadywrk.app)",
+  "type": "module",
+  "sideEffects": ["./src/auto.js", "./dist/mashq.auto.js"],
+  "main": "./src/mashq.js",
+  "types": "./src/mashq.d.ts",
+  "exports": {
+    ".": { "types": "./src/mashq.d.ts", "default": "./src/mashq.js" },
+    "./auto": "./src/auto.js",
+    "./min": "./dist/mashq.min.js"
+  },
+  "files": ["src", "dist", "README.md", "README.ar.md", "LICENSE"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/words.test.js",
+    "test:pages": "node --test test/pages.test.js",
+    "demo": "node examples/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.50.0"
+  }
+}
